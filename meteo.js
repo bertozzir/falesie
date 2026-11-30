@@ -144,7 +144,7 @@
       return {
         ts: o.ts,
         ora: o.h,
-        indice: valido(indice) ? Math.round(indice) : null,
+        indice: valido(indice) ? Math.round(Math.min(100, indice)) : null,
         pioggia: arrotonda(sommaOppureNull(leggi(ultime3, "rain")), 1),
         p72: finestraCompleta ? arrotonda(sommaOppureNull(leggi(ultime72, "rain")), 1) : null,
         temp: arrotonda(o.temp, 1),
@@ -185,7 +185,7 @@
         return o.ts > fineMs - 72 * 3600000 && o.ts <= fineMs;
       });
 
-      r.indici.push(indice === null ? null : Math.round(indice));
+      r.indici.push(indice === null ? null : Math.round(Math.min(100, indice)));
       r.piogge.push(arrotonda(sommaOppureNull(leggi(oreGiorno, "rain")), 1));
       r.p72.push(arrotonda(sommaOppureNull(leggi(finestra72, "rain")), 1));
       r.temp.push(arrotonda(media(leggi(oreGiorno, "temp")), 1));
@@ -407,7 +407,7 @@
     var indiciOrari = Object.assign({}, sim.passato, sim.futuro);
     var gg = calcolaGiorni(hPassato, hFuturo, indice, sim.futuro, ctx.giorniData, ctx.oraCorrente, indiciOrari);
     return {
-      indice: Math.round(indice),
+      indice: Math.round(Math.min(100, indice)),
       indici: gg.indici,
       pioggeGiorno: gg.piogge,
       p72Giorno: gg.p72,
