@@ -106,9 +106,19 @@
     impostaVelocita: function (v) {
       if (valido(v) && v > 0) VELOCITA_ASCIUGATURA = v;
     },
+    
     // Restituisce il valore in uso
     leggiVelocita: function () {
       return VELOCITA_ASCIUGATURA;
+    },
+    // Cambia il tetto interno dell'indice (chiamata dalla casella in Debug).
+    // Sotto 100 non ha senso: i colori e le soglie si aspettano di arrivare a 100.
+    impostaMaxIndice: function (v) {
+      if (valido(v) && v >= 100) MAX_INDICE = v;
+    },
+    // Restituisce il tetto in uso
+    leggiMaxIndice: function () {
+      return MAX_INDICE;
     }
   };
 
