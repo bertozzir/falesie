@@ -10,6 +10,10 @@
   // Prova 2 o 2,5. Più è alto, più asciuga in fretta.
   var VELOCITA_ASCIUGATURA = 1;
 
+  // Tetto interno dell'indice. Era 100. Più è alto, più il modello
+  // "ricorda" le piogge lunghe e più la falesia ci mette ad asciugare.
+  var MAX_INDICE = 200;
+
   function valido(v) {
     return typeof v === "number" && isFinite(v);
   }
@@ -51,7 +55,7 @@
     if (valido(pioggia)) {
       indice += Math.min(35, Math.max(0, pioggia) * 13);
     }
-    indice = Math.min(100, indice);
+    indice = Math.min(MAX_INDICE, indice);
 
     if (valido(t) && valido(ur) && valido(vento) && valido(sole)) {
       var esposizione = fattoreEsposizione(falesia.azimut);
@@ -68,7 +72,7 @@
 
         indice -= Math.max(0.05, asciugatura) * VELOCITA_ASCIUGATURA;
     }
-    return Math.max(0, Math.min(100, indice));
+    return Math.max(0, Math.min(MAX_INDICE, indice));
   }
 
   // Simula l'indice ora per ora: prima le 72 ore passate, poi le ore previste.
