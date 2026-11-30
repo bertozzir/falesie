@@ -7,6 +7,7 @@
 <title>Meteo Falesie</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#2f5d62">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -983,6 +984,13 @@ document.getElementById("scheda").addEventListener("click", function(e) {
 });
 
 avvia();
+
+// Registra il service worker (serve per installare la pagina come app)
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function (e) {
+    console.warn("Service worker non registrato", e);
+  });
+}
 </script>
 </body>
 </html>
